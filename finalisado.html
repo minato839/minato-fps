@@ -4384,6 +4384,7 @@ function buildMap() {
         players[0].team = 0;
         net.list.forEach(addRemote);
         spawn(mine.team);
+        duelPhase = 1;
         matchTime = 0; net.live = true;
         setOverlayState('playing');
         showBanner('PARTIDA ONLINE', 'Escolha as armas e clique para mirar', 2);
@@ -4481,11 +4482,13 @@ function buildMap() {
       const _hudNet = updateHUD;
       updateHUD = function () {
         _hudNet();
+        const bc = document.getElementById('botHudCard'); if (bc) bc.style.display = net.live ? 'none' : '';
         board.style.display = net.live ? 'block' : 'none';
         if (!net.live) return;
         const team = net.set.mode === 'team', k = id => net.score[id]?.k || 0;
         const t = Math.ceil(net.left), clock = `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}`;
         const sum = n => net.list.filter(p => p.team === n).reduce((a, p) => a + k(p.id), 0);
+        /* esconde o cartão do bot */
         document.getElementById('hudModeTitle').textContent = team ? 'EQUIPE • AZUL × VERMELHO' : 'TODOS CONTRA TODOS';
         document.getElementById('hudScoreText').textContent = team ? `${sum(0)} × ${sum(1)}` : `${k(net.id)} abates`;
         document.getElementById('hudTimerText').textContent = clock;
